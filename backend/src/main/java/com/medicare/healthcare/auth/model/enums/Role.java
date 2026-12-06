@@ -1,4 +1,4 @@
-package com.medicare.healthcare.domain.model;
+package com.medicare.healthcare.auth.model.enums;
 
 public enum Role
 {
