@@ -9,6 +9,8 @@ import com.medicare.healthcare.auth.model.entity.User;
 import com.medicare.healthcare.auth.model.enums.Role;
 import com.medicare.healthcare.auth.repository.UserRepository;
 import com.medicare.healthcare.auth.security.JwtService;
+import com.medicare.healthcare.role.patient.model.Patient;
+import com.medicare.healthcare.role.patient.repository.PatientRepository;
 import jakarta.transaction.Transactional;
 
 import org.springframework.http.HttpStatus;
@@ -21,6 +23,7 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class AuthService {
 
+  private final PatientRepository patientRepository;
   private final UserRepository userRepository;
   private final PasswordEncoder passwordEncoder;
   private final AuthenticationManager authenticationManager;
@@ -30,13 +33,16 @@ public class AuthService {
       UserRepository userRepository,
       PasswordEncoder passwordEncoder,
       AuthenticationManager authenticationManager,
-      JwtService jwtService
+      JwtService jwtService,
+      PatientRepository patientRepository
   ) {
     this.userRepository = userRepository;
     this.passwordEncoder = passwordEncoder;
     this.authenticationManager = authenticationManager;
     this.jwtService = jwtService;
+    this.patientRepository = patientRepository;
   }
+
 
   @Transactional
   public UserResponse register(RegisterRequest request) {
@@ -59,11 +65,15 @@ public class AuthService {
         passwordEncoder.encode(request.password())
     );
 
-    // Public registration is always PATIENT.
     user.setRole(Role.PATIENT);
     user.setActive(true);
 
     User savedUser = userRepository.save(user);
+
+    Patient patient = new Patient();
+    patient.setUser(savedUser);
+
+    patientRepository.save(patient);
 
     return UserResponse.from(savedUser);
   }
