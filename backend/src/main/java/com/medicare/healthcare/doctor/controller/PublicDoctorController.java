@@ -1,6 +1,6 @@
 package com.medicare.healthcare.role.doctor.controller;
 
-import com.medicare.healthcare.role.doctor.model.dto.DoctorPublicResponse;
+import com.medicare.healthcare.role.doctor.model.dto.response.DoctorPublicResponse;
 import com.medicare.healthcare.role.doctor.service.DoctorSearchService;
 import jakarta.validation.constraints.Min;
 

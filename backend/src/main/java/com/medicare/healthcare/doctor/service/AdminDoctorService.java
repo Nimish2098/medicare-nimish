@@ -1,11 +1,11 @@
-package com.medicare.healthcare.role.admin.service;
+package com.medicare.healthcare.role.doctor.service;
 
 import com.medicare.healthcare.auth.model.entity.User;
 import com.medicare.healthcare.auth.model.enums.Role;
 import com.medicare.healthcare.auth.repository.UserRepository;
-import com.medicare.healthcare.role.admin.dto.request.AdminCreateDoctorRequest;
-import com.medicare.healthcare.role.admin.dto.request.AdminUpdateDoctorRequest;
-import com.medicare.healthcare.role.admin.dto.response.DoctorResponse;
+import com.medicare.healthcare.role.doctor.model.dto.request.AdminCreateDoctorRequest;
+import com.medicare.healthcare.role.doctor.model.dto.request.AdminUpdateDoctorRequest;
+import com.medicare.healthcare.role.doctor.model.dto.response.DoctorResponse;
 import com.medicare.healthcare.role.doctor.model.Doctor;
 import com.medicare.healthcare.role.doctor.repository.DoctorRepository;
 import org.springframework.http.HttpStatus;

@@ -2,8 +2,8 @@ package com.medicare.healthcare.role.doctor.controller;
 
 
 
-import com.medicare.healthcare.role.admin.dto.request.DoctorProfileUpdateRequest;
-import com.medicare.healthcare.role.admin.dto.response.DoctorResponse;
+import com.medicare.healthcare.role.doctor.model.dto.request.DoctorProfileUpdateRequest;
+import com.medicare.healthcare.role.doctor.model.dto.response.DoctorResponse;
 import com.medicare.healthcare.role.doctor.service.DoctorService;
 import jakarta.validation.Valid;
 

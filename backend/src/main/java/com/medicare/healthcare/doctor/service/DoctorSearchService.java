@@ -3,7 +3,7 @@ package com.medicare.healthcare.role.doctor.service;
 
 import com.medicare.healthcare.role.doctor.model.Doctor;
 import com.medicare.healthcare.role.doctor.model.SymptomSpecialization;
-import com.medicare.healthcare.role.doctor.model.dto.DoctorPublicResponse;
+import com.medicare.healthcare.role.doctor.model.dto.response.DoctorPublicResponse;
 import com.medicare.healthcare.role.doctor.repository.DoctorRepository;
 import com.medicare.healthcare.role.doctor.repository.SymptomSpecializationRepository;
 import jakarta.persistence.criteria.Predicate;

@@ -1,12 +1,19 @@
-package com.medicare.healthcare.role.admin.dto.request;
+package com.medicare.healthcare.role.doctor.model.dto.request;
 
 import jakarta.validation.constraints.*;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
-public record DoctorProfileUpdateRequest(
+public record AdminUpdateDoctorRequest(
+
+    @NotBlank
+    @Size(max = 100)
+    String name,
+
+    @NotBlank
+    @Pattern(regexp = "^[0-9]{10}$")
+    String phone,
 
     @NotBlank
     @Size(max = 100)

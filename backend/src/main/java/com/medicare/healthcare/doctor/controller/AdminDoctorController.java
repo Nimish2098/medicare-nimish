@@ -1,10 +1,10 @@
-package com.medicare.healthcare.role.admin.controller;
+package com.medicare.healthcare.role.doctor.controller;
 
-import com.medicare.healthcare.role.admin.dto.request.AdminCreateDoctorRequest;
-import com.medicare.healthcare.role.admin.dto.request.AdminUpdateDoctorRequest;
-import com.medicare.healthcare.role.admin.dto.request.DoctorAvailabilityRequest;
-import com.medicare.healthcare.role.admin.dto.response.DoctorResponse;
-import com.medicare.healthcare.role.admin.service.AdminDoctorService;
+import com.medicare.healthcare.role.doctor.model.dto.request.AdminCreateDoctorRequest;
+import com.medicare.healthcare.role.doctor.model.dto.request.AdminUpdateDoctorRequest;
+import com.medicare.healthcare.role.doctor.model.dto.request.DoctorAvailabilityRequest;
+import com.medicare.healthcare.role.doctor.model.dto.response.DoctorResponse;
+import com.medicare.healthcare.role.doctor.service.AdminDoctorService;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;

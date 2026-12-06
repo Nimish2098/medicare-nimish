@@ -1,4 +1,4 @@
-package com.medicare.healthcare.role.doctor.model.dto;
+package com.medicare.healthcare.role.doctor.model.dto.response;
 
 import com.medicare.healthcare.role.doctor.model.Doctor;
 
