@@ -1,6 +1,6 @@
-package com.medicare.healthcare.role.doctor.model.dto.response;
+package com.medicare.healthcare.doctor.model.dto.response;
 
-import com.medicare.healthcare.role.doctor.model.Doctor;
+import com.medicare.healthcare.doctor.model.Doctor;
 
 import java.math.BigDecimal;
 import java.util.List;

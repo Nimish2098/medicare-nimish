@@ -1,11 +1,11 @@
-package com.medicare.healthcare.role.doctor.service;
+package com.medicare.healthcare.doctor.service;
 
 
-import com.medicare.healthcare.role.doctor.model.Doctor;
-import com.medicare.healthcare.role.doctor.model.SymptomSpecialization;
-import com.medicare.healthcare.role.doctor.model.dto.response.DoctorPublicResponse;
-import com.medicare.healthcare.role.doctor.repository.DoctorRepository;
-import com.medicare.healthcare.role.doctor.repository.SymptomSpecializationRepository;
+import com.medicare.healthcare.doctor.model.Doctor;
+import com.medicare.healthcare.doctor.model.SymptomSpecialization;
+import com.medicare.healthcare.doctor.model.dto.response.DoctorPublicResponse;
+import com.medicare.healthcare.doctor.repository.DoctorRepository;
+import com.medicare.healthcare.doctor.repository.SymptomSpecializationRepository;
 import jakarta.persistence.criteria.Predicate;
 
 import org.springframework.data.domain.Page;

@@ -98,7 +98,7 @@ public class DataSeeder {
     return args -> userRepository.findAll()
                                  .stream()
                                  .filter(user -> user.getRole() == Role.PATIENT)
-                                 .filter(user -> !patientRepository.existsByUserId(user.getId()))
+                                 .filter(user -> !patientRepository.existsByUserEmailIgnoreCase(user.getEmail()))
                                  .forEach(user -> {
                                    Patient patient = new Patient();
                                    patient.setUser(user);

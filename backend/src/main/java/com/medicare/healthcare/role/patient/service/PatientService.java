@@ -29,10 +29,8 @@ public class PatientService {
   @Transactional(readOnly = true)
   public PatientProfileResponse getMyProfile(String email) {
 
-    User user = getPatientUser(email);
-
     Patient patient = patientRepository
-        .findByUserId(user.getId())
+        .findByUserEmailIgnoreCase(email)
         .orElseThrow(() ->
                          new ResponseStatusException(
                              HttpStatus.NOT_FOUND,
@@ -48,11 +46,8 @@ public class PatientService {
       String email,
       PatientProfileRequest request
   ) {
-
-    User user = getPatientUser(email);
-
     Patient patient = patientRepository
-        .findByUserId(user.getId())
+        .findByUserEmailIgnoreCase(email)
         .orElseThrow(() ->
                          new ResponseStatusException(
                              HttpStatus.NOT_FOUND,

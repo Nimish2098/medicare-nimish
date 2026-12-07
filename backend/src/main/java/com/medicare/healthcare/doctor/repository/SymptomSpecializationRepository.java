@@ -1,6 +1,6 @@
-package com.medicare.healthcare.role.doctor.repository;
+package com.medicare.healthcare.doctor.repository;
 
-import com.medicare.healthcare.role.doctor.model.SymptomSpecialization;
+import com.medicare.healthcare.doctor.model.SymptomSpecialization;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

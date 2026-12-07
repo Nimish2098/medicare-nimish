@@ -1,7 +1,7 @@
-package com.medicare.healthcare.role.doctor.repository;
+package com.medicare.healthcare.doctor.repository;
 
 
-import com.medicare.healthcare.role.doctor.model.Doctor;
+import com.medicare.healthcare.doctor.model.Doctor;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import java.util.Optional;

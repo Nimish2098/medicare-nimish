@@ -1,4 +1,4 @@
-package com.medicare.healthcare.role.doctor.model;
+package com.medicare.healthcare.doctor.model;
 
 import jakarta.persistence.*;
 

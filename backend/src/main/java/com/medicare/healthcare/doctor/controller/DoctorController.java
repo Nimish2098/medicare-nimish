@@ -1,10 +1,10 @@
-package com.medicare.healthcare.role.doctor.controller;
+package com.medicare.healthcare.doctor.controller;
 
 
 
-import com.medicare.healthcare.role.doctor.model.dto.request.DoctorProfileUpdateRequest;
-import com.medicare.healthcare.role.doctor.model.dto.response.DoctorResponse;
-import com.medicare.healthcare.role.doctor.service.DoctorService;
+import com.medicare.healthcare.doctor.model.dto.request.DoctorProfileUpdateRequest;
+import com.medicare.healthcare.doctor.model.dto.response.DoctorResponse;
+import com.medicare.healthcare.doctor.service.DoctorService;
 import jakarta.validation.Valid;
 
 import org.springframework.http.ResponseEntity;

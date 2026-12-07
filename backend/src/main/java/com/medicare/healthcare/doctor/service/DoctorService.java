@@ -1,11 +1,11 @@
-package com.medicare.healthcare.role.doctor.service;
+package com.medicare.healthcare.doctor.service;
 
 
 
-import com.medicare.healthcare.role.doctor.model.dto.request.DoctorProfileUpdateRequest;
-import com.medicare.healthcare.role.doctor.model.dto.response.DoctorResponse;
-import com.medicare.healthcare.role.doctor.model.Doctor;
-import com.medicare.healthcare.role.doctor.repository.DoctorRepository;
+import com.medicare.healthcare.doctor.model.dto.request.DoctorProfileUpdateRequest;
+import com.medicare.healthcare.doctor.model.dto.response.DoctorResponse;
+import com.medicare.healthcare.doctor.model.Doctor;
+import com.medicare.healthcare.doctor.repository.DoctorRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

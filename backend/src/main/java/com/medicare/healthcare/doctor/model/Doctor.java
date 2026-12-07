@@ -1,5 +1,4 @@
-package com.medicare.healthcare.role.doctor.model;
-
+package com.medicare.healthcare.doctor.model;
 
 import com.medicare.healthcare.auth.model.entity.User;
 import jakarta.persistence.*;

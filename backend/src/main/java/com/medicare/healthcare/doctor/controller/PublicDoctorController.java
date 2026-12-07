@@ -1,7 +1,7 @@
-package com.medicare.healthcare.role.doctor.controller;
+package com.medicare.healthcare.doctor.controller;
 
-import com.medicare.healthcare.role.doctor.model.dto.response.DoctorPublicResponse;
-import com.medicare.healthcare.role.doctor.service.DoctorSearchService;
+import com.medicare.healthcare.doctor.model.dto.response.DoctorPublicResponse;
+import com.medicare.healthcare.doctor.service.DoctorSearchService;
 import jakarta.validation.constraints.Min;
 
 import org.springframework.data.domain.Page;

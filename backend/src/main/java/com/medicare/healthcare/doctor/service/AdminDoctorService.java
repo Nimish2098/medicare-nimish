@@ -1,13 +1,13 @@
-package com.medicare.healthcare.role.doctor.service;
+package com.medicare.healthcare.doctor.service;
 
 import com.medicare.healthcare.auth.model.entity.User;
 import com.medicare.healthcare.auth.model.enums.Role;
 import com.medicare.healthcare.auth.repository.UserRepository;
-import com.medicare.healthcare.role.doctor.model.dto.request.AdminCreateDoctorRequest;
-import com.medicare.healthcare.role.doctor.model.dto.request.AdminUpdateDoctorRequest;
-import com.medicare.healthcare.role.doctor.model.dto.response.DoctorResponse;
-import com.medicare.healthcare.role.doctor.model.Doctor;
-import com.medicare.healthcare.role.doctor.repository.DoctorRepository;
+import com.medicare.healthcare.doctor.model.dto.request.AdminCreateDoctorRequest;
+import com.medicare.healthcare.doctor.model.dto.request.AdminUpdateDoctorRequest;
+import com.medicare.healthcare.doctor.model.dto.response.DoctorResponse;
+import com.medicare.healthcare.doctor.model.Doctor;
+import com.medicare.healthcare.doctor.repository.DoctorRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
