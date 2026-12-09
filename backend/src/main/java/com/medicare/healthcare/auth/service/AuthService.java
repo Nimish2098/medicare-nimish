@@ -9,8 +9,8 @@ import com.medicare.healthcare.auth.model.entity.User;
 import com.medicare.healthcare.auth.model.enums.Role;
 import com.medicare.healthcare.auth.repository.UserRepository;
 import com.medicare.healthcare.auth.security.JwtService;
-import com.medicare.healthcare.role.patient.model.Patient;
-import com.medicare.healthcare.role.patient.repository.PatientRepository;
+import com.medicare.healthcare.patient.model.Patient;
+import com.medicare.healthcare.patient.repository.PatientRepository;
 import jakarta.transaction.Transactional;
 
 import org.springframework.http.HttpStatus;

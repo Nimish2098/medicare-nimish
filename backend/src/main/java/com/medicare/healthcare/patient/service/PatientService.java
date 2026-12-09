@@ -3,6 +3,7 @@ package com.medicare.healthcare.role.patient.service;
 import com.medicare.healthcare.auth.model.entity.User;
 import com.medicare.healthcare.auth.model.enums.Role;
 import com.medicare.healthcare.auth.repository.UserRepository;
+import com.medicare.healthcare.prescription.repository.PrescriptionRepository;
 import com.medicare.healthcare.role.patient.model.Patient;
 import com.medicare.healthcare.role.patient.model.dto.PatientProfileRequest;
 import com.medicare.healthcare.role.patient.model.dto.PatientProfileResponse;
@@ -17,13 +18,16 @@ public class PatientService {
 
   private final PatientRepository patientRepository;
   private final UserRepository userRepository;
+  private final PrescriptionRepository prescriptionRepository;
 
   public PatientService(
       PatientRepository patientRepository,
-      UserRepository userRepository
+      UserRepository userRepository,
+      PrescriptionRepository prescriptionRepository
   ) {
     this.patientRepository = patientRepository;
     this.userRepository = userRepository;
+    this.prescriptionRepository = prescriptionRepository;
   }
 
   @Transactional(readOnly = true)

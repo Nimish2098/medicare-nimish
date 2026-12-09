@@ -67,10 +67,107 @@ public class SecurityConfig {
                 "/api/v1/auth/register",
                 "/api/v1/auth/login"
             ).permitAll()
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/medicines/low-stock"
+            ).hasAnyRole("PHARMACIST", "ADMIN")
 
-            .requestMatchers("/api/v1/admin/**")
-            .hasRole("ADMIN")
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/medicines"
+            ).permitAll()
 
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/medicines/*"
+            ).permitAll()
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/v1/medicines"
+            ).hasAnyRole("PHARMACIST", "ADMIN")
+
+            .requestMatchers(
+                HttpMethod.PUT,
+                "/api/v1/medicines/**"
+            ).hasAnyRole("PHARMACIST", "ADMIN")
+
+            .requestMatchers(
+                HttpMethod.DELETE,
+                "/api/v1/medicines/**"
+            ).hasAnyRole("PHARMACIST", "ADMIN")
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/v1/prescriptions"
+            ).hasRole("DOCTOR")
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/pharmacy/prescriptions/**"
+            ).hasRole("PHARMACIST")
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/v1/pharmacy/sales"
+            ).hasRole("PHARMACIST")
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/pharmacy/sales/my"
+            ).hasRole("PATIENT")
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/pharmacy/sales/*"
+            ).hasAnyRole("PATIENT", "PHARMACIST", "ADMIN")
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/pharmacy/sales"
+            ).hasAnyRole("PHARMACIST", "ADMIN")
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/pharmacy/sales/my"
+            ).hasRole("PATIENT")
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/pharmacy/sales/*"
+            ).hasAnyRole("PATIENT", "PHARMACIST", "ADMIN")
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/pharmacy/prescriptions/**"
+            ).hasRole("PHARMACIST")
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/v1/pharmacy/sales"
+            ).hasRole("PHARMACIST")
+            .requestMatchers(HttpMethod.GET, "/api/v1/lab-tests")
+            .permitAll()
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/v1/lab-tests"
+            ).hasRole("ADMIN")
+
+            .requestMatchers(
+                HttpMethod.PUT,
+                "/api/v1/lab-tests/*"
+            ).hasRole("ADMIN")
+
+            .requestMatchers(
+                HttpMethod.DELETE,
+                "/api/v1/lab-tests/*"
+            ).hasRole("ADMIN")
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/v1/lab-bookings"
+            ).hasRole("PATIENT")
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/v1/lab-bookings/my"
+            ).hasRole("PATIENT")
             .anyRequest().authenticated()
         )
 
