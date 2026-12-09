@@ -9,8 +9,8 @@ import com.medicare.healthcare.lab.entity.LabTest;
 import com.medicare.healthcare.lab.repository.LabBookingRepository;
 import com.medicare.healthcare.lab.repository.LabTestRepository;
 
-import com.medicare.healthcare.role.patient.model.Patient;
-import com.medicare.healthcare.role.patient.repository.PatientRepository;
+import com.medicare.healthcare.patient.model.Patient;
+import com.medicare.healthcare.patient.repository.PatientRepository;
 import jakarta.persistence.EntityNotFoundException;
 
 import org.springframework.stereotype.Service;

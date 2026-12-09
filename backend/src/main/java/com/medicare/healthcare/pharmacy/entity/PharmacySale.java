@@ -2,7 +2,7 @@ package com.medicare.healthcare.pharmacy.entity;
 
 import com.medicare.healthcare.auth.model.entity.User;
 import com.medicare.healthcare.prescription.entity.Prescription;
-import com.medicare.healthcare.role.patient.model.Patient;
+import com.medicare.healthcare.patient.model.Patient;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;

@@ -2,7 +2,7 @@ package com.medicare.healthcare.prescription.entity;
 
 import com.medicare.healthcare.appointment.model.Appointment;
 import com.medicare.healthcare.doctor.model.Doctor;
-import com.medicare.healthcare.role.patient.model.Patient;
+import com.medicare.healthcare.patient.model.Patient;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;

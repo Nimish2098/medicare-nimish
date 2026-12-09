@@ -1,8 +1,8 @@
-package com.medicare.healthcare.role.patient.controller;
+package com.medicare.healthcare.patient.controller;
 
-import com.medicare.healthcare.role.patient.model.dto.PatientProfileRequest;
-import com.medicare.healthcare.role.patient.model.dto.PatientProfileResponse;
-import com.medicare.healthcare.role.patient.service.PatientService;
+import com.medicare.healthcare.patient.model.dto.PatientProfileRequest;
+import com.medicare.healthcare.patient.model.dto.PatientProfileResponse;
+import com.medicare.healthcare.patient.service.PatientService;
 import jakarta.validation.Valid;
 
 import org.springframework.http.ResponseEntity;

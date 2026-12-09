@@ -1,4 +1,4 @@
-package com.medicare.healthcare.role.patient.model;
+package com.medicare.healthcare.patient.model;
 
 
 

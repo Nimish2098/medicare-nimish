@@ -1,4 +1,4 @@
-package com.medicare.healthcare.role.patient.model.dto;
+package com.medicare.healthcare.patient.model.dto;
 
 
 import jakarta.validation.constraints.*;

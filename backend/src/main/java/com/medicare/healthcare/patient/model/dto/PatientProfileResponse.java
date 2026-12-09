@@ -1,7 +1,7 @@
-package com.medicare.healthcare.role.patient.model.dto;
+package com.medicare.healthcare.patient.model.dto;
 
 
-import com.medicare.healthcare.role.patient.model.Patient;
+import com.medicare.healthcare.patient.model.Patient;
 
 public record PatientProfileResponse(
 

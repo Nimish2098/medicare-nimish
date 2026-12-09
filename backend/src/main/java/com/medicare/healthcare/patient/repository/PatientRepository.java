@@ -1,8 +1,8 @@
-package com.medicare.healthcare.role.patient.repository;
+package com.medicare.healthcare.patient.repository;
 
 
 
-import com.medicare.healthcare.role.patient.model.Patient;
+import com.medicare.healthcare.patient.model.Patient;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
