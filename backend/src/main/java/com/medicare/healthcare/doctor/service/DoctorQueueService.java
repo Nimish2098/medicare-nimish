@@ -51,7 +51,6 @@ public class DoctorQueueService {
                        .map(this::toResponse)
                        .toList();
   }
-
   private DoctorQueueResponse toResponse(Appointment appointment) {
 
     var patient = appointment.getPatient();
