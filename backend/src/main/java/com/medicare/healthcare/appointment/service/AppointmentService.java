@@ -14,6 +14,7 @@ import com.medicare.healthcare.role.patient.model.Patient;
 import com.medicare.healthcare.role.patient.repository.PatientRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -333,6 +334,61 @@ public class AppointmentService {
     }
 
     return appointment;
+  }
+  @Transactional
+  public AppointmentResponse completeAppointment(Long appointmentId, String doctorEmail) {
+    return updateVisitStatus(
+        appointmentId,
+        doctorEmail,
+        AppointmentStatus.COMPLETED
+    );
+  }
+
+  @Transactional
+  public AppointmentResponse markNoShow(Long appointmentId, String doctorEmail) {
+    return updateVisitStatus(
+        appointmentId,
+        doctorEmail,
+        AppointmentStatus.NO_SHOW
+    );
+  }
+
+  private AppointmentResponse updateVisitStatus(
+      Long appointmentId,
+      String doctorEmail,
+      AppointmentStatus targetStatus
+  ) {
+    Appointment appointment = appointmentRepository
+        .findByIdForStatusUpdate(appointmentId)
+        .orElseThrow(() -> new ResourceNotFoundException("Appointment not found"));
+
+    // Verify that the authenticated doctor owns this appointment.
+    if (!appointment.getDoctor().getUser().getEmail()
+                    .equalsIgnoreCase(doctorEmail)) {
+      throw new AccessDeniedException("You cannot update another doctor's appointment");
+    }
+
+    // Only BOOKED appointments can transition to a visit outcome.
+    if (appointment.getStatus() != AppointmentStatus.BOOKED) {
+      throw new IllegalStateException(
+          "Only booked appointments can be completed or marked as no-show"
+      );
+    }
+
+    LocalDateTime appointmentDateTime = LocalDateTime.of(
+        appointment.getAppointmentDate(),
+        appointment.getSlotTime()
+    );
+
+    if (appointmentDateTime.isAfter(LocalDateTime.now())) {
+      throw new IllegalStateException(
+          "Future appointments cannot be marked as completed or no-show"
+      );
+    }
+
+    appointment.setStatus(targetStatus);
+
+    return toResponse(appointment);
   }
 
   private AppointmentResponse toResponse(Appointment appointment) {

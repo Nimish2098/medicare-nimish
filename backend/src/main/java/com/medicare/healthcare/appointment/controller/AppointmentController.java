@@ -6,6 +6,7 @@ import com.medicare.healthcare.appointment.model.dto.AppointmentResponse;
 import com.medicare.healthcare.appointment.service.AppointmentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -64,5 +65,32 @@ public class AppointmentController {
         appointmentId,
         request
     );
+  }
+  @PutMapping("/{appointmentId}/complete")
+  @PreAuthorize("hasRole('DOCTOR')")
+  public ResponseEntity<AppointmentResponse> completeAppointment(
+      @PathVariable Long appointmentId,
+      Authentication authentication
+  ) {
+    AppointmentResponse response = appointmentService.completeAppointment(
+        appointmentId,
+        authentication.getName()
+    );
+
+    return ResponseEntity.ok(response);
+  }
+
+  @PutMapping("/{appointmentId}/no-show")
+  @PreAuthorize("hasRole('DOCTOR')")
+  public ResponseEntity<AppointmentResponse> markNoShow(
+      @PathVariable Long appointmentId,
+      Authentication authentication
+  ) {
+    AppointmentResponse response = appointmentService.markNoShow(
+        appointmentId,
+        authentication.getName()
+    );
+
+    return ResponseEntity.ok(response);
   }
 }

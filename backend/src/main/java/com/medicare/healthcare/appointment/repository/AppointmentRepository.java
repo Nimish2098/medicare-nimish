@@ -3,13 +3,17 @@ package com.medicare.healthcare.appointment.repository;
 import com.medicare.healthcare.appointment.model.Appointment;
 import com.medicare.healthcare.appointment.model.enums.AppointmentStatus;
 import com.medicare.healthcare.doctor.model.dto.response.DoctorPatientResponse;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface AppointmentRepository
     extends JpaRepository<Appointment, Long> {
@@ -54,7 +58,7 @@ public interface AppointmentRepository
   );
 
   @Query("""
-    SELECT new com.medicare.dto.DoctorPatientResponse(
+    SELECT new com.medicare.healthcare.doctor.model.dto.response.DoctorPatientResponse(
         p.id,
         u.name,
         p.age,
@@ -68,8 +72,8 @@ public interface AppointmentRepository
     JOIN p.user u
     WHERE a.doctor.id = :doctorId
       AND a.status IN (
-          com.medicare.entity.AppointmentStatus.COMPLETED,
-          com.medicare.entity.AppointmentStatus.BOOKED
+          com.medicare.healthcare.appointment.model.enums.AppointmentStatus.COMPLETED,
+          com.medicare.healthcare.appointment.model.enums.AppointmentStatus.BOOKED
       )
     GROUP BY
         p.id,
@@ -83,4 +87,35 @@ public interface AppointmentRepository
       @Param("doctorId") Long doctorId
   );
 
+  @Lock(LockModeType.PESSIMISTIC_WRITE)
+  @Query("SELECT a FROM Appointment a WHERE a.id = :id")
+  Optional<Appointment> findByIdForStatusUpdate(@Param("id") Long id);
+
+  long countByPatient_User_EmailIgnoreCaseAndStatusAndAppointmentDateGreaterThanEqual(
+      String email,
+      AppointmentStatus status,
+      LocalDate date
+  );
+  @Query("""
+    SELECT a FROM Appointment a
+    WHERE LOWER(a.patient.user.email) = LOWER(:email)
+      AND a.status = :status
+      AND (
+          a.appointmentDate > :today
+          OR (a.appointmentDate = :today AND a.slotTime >= :currentTime)
+      )
+    ORDER BY a.appointmentDate ASC, a.slotTime ASC
+""")
+  List<Appointment> findNextAppointment(
+      @Param("email") String email,
+      @Param("status") AppointmentStatus status,
+      @Param("today") LocalDate today,
+      @Param("currentTime") LocalTime currentTime,
+      Pageable pageable
+  );
+  List<Appointment>
+  findTop5ByPatient_User_EmailIgnoreCaseAndStatusOrderByAppointmentDateDescSlotTimeDesc(
+      String email,
+      AppointmentStatus status
+  );
 }
