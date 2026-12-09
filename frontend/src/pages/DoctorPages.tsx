@@ -1,13 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Check, Clock3, Users, X } from 'lucide-react'
+import { Check, Clock3, FileText, Beaker, Users, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { doctorApi } from '../services/healthcare'
 import { getApiErrorMessage } from '../services/errors'
+import { DoctorLabOrdering } from '../components/DoctorLabOrdering'
 import type { DoctorPatient, DoctorQueueItem } from '../types'
 
 type PendingQueueAction = {
   item: DoctorQueueItem
   action: 'complete' | 'no-show'
 }
+
+type LabOrderingModal = {
+  appointmentId: number
+  patientName: string
+} | null
 
 function formatTime(time: string) {
   const [hours, minutes] = time.split(':')
@@ -41,6 +48,7 @@ export function DoctorDashboard() {
   const [notice, setNotice] = useState('')
   const [updating, setUpdating] = useState<number | null>(null)
   const [pendingAction, setPendingAction] = useState<PendingQueueAction | null>(null)
+  const [labOrderingModal, setLabOrderingModal] = useState<LabOrderingModal>(null)
 
   async function loadQueue() {
     setError('')
@@ -137,6 +145,12 @@ export function DoctorDashboard() {
                   <div className="queue-actions">
                     <button
                       type="button"
+                      className="icon-action lab-order-action"
+                      aria-label={`Order lab tests for ${item.patient.name}`}
+                      onClick={() => setLabOrderingModal({ appointmentId: item.appointmentId, patientName: item.patient.name })}
+                    ><Beaker size={16} /><span>Order labs</span></button>
+                    <button
+                      type="button"
                       className="icon-action complete-action"
                       disabled={updating === item.appointmentId}
                       aria-label={`Complete visit for ${item.patient.name}`}
@@ -149,6 +163,18 @@ export function DoctorDashboard() {
                       aria-label={`Mark ${item.patient.name} no-show`}
                       onClick={() => setPendingAction({ item, action: 'no-show' })}
                     ><X size={16} /><span>No-show</span></button>
+                  </div>
+                ) : item.status === 'COMPLETED' ? (
+                  <div className="queue-actions">
+                    <button
+                      type="button"
+                      className="icon-action lab-order-action"
+                      aria-label={`Order lab tests for ${item.patient.name}`}
+                      onClick={() => setLabOrderingModal({ appointmentId: item.appointmentId, patientName: item.patient.name })}
+                    ><Beaker size={16} /><span>Order labs</span></button>
+                    <Link className="icon-action prescription-action" to={`/dashboard/doctor/prescriptions/${item.appointmentId}`}>
+                      <FileText size={15} /><span>Write prescription</span>
+                    </Link>
                   </div>
                 ) : <span className="queue-closed">Closed</span>}
               </article>
@@ -217,6 +243,48 @@ export function DoctorDashboard() {
                     : 'Confirm no-show'}
               </button>
             </footer>
+          </div>
+        </div>
+      )}
+
+      {labOrderingModal && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setLabOrderingModal(null)
+            }
+          }}
+        >
+          <div
+            className="modal-dialog lab-ordering-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lab-ordering-title"
+          >
+            <header className="modal-header">
+              <h3 id="lab-ordering-title">Order Lab Tests</h3>
+              <p className="text-muted">Patient: {labOrderingModal.patientName}</p>
+              <button
+                type="button"
+                className="close-button"
+                onClick={() => setLabOrderingModal(null)}
+                aria-label="Close"
+              >
+                ✕
+              </button>
+            </header>
+            <div className="modal-body">
+              <DoctorLabOrdering
+                appointmentId={labOrderingModal.appointmentId}
+                onOrderSuccess={(response) => {
+                  setNotice(`Lab tests ordered successfully! ${response.createdBookings.length} booking(s) created.`)
+                  setLabOrderingModal(null)
+                  void loadQueue()
+                }}
+              />
+            </div>
           </div>
         </div>
       )}

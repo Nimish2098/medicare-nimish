@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Stethoscope } from 'lucide-react'
+import { ArrowRight, Pill, Stethoscope } from 'lucide-react'
 import { adminApi } from '../services/healthcare'
 import { ComingSoon } from '../components/ComingSoon'
 
@@ -36,6 +36,11 @@ export function AdminDashboard() {
         <div><h2>Doctor management</h2><p>Create doctor accounts and manage professional details and availability.</p></div>
         <Link className="button button-primary" to="/dashboard/admin/doctors">Manage doctors <ArrowRight size={15} /></Link>
       </section>
+      <section className="content-panel admin-doctor-callout">
+        <Pill size={21} />
+        <div><h2>Medicine inventory</h2><p>Maintain active medicines, pricing, stock counts, and expiry alerts.</p></div>
+        <Link className="button button-secondary" to="/dashboard/admin/medicines">Manage medicines <ArrowRight size={15} /></Link>
+      </section>
     </div>
   )
 }
@@ -46,12 +51,18 @@ export function PharmacistDashboard() {
       <section className="page-intro">
         <span className="eyebrow">PHARMACY WORKSPACE</span>
         <h2>Connected pharmacy care.</h2>
-        <p>Pharmacy tools will be available when the matching API is ready.</p>
+        <p>Manage prescription dispensing, track sales, and maintain inventory.</p>
       </section>
-      <ComingSoon
-        title="Prescriptions, orders & inventory"
-        description="The current API does not include pharmacy endpoints. This workspace will not display simulated stock or order data."
-      />
+      <section className="content-panel admin-doctor-callout">
+        <Stethoscope size={21} />
+        <div><h2>Dispense medicines</h2><p>Lookup prescriptions, verify items, and complete sales with payment collection.</p></div>
+        <Link className="button button-primary" to="/dashboard/pharmacist/dispense">Dispense medicines <ArrowRight size={15} /></Link>
+      </section>
+      <section className="content-panel admin-doctor-callout">
+        <Pill size={21} />
+        <div><h2>Sales history</h2><p>View completed sales, filter by payment status, and print receipts.</p></div>
+        <Link className="button button-secondary" to="/dashboard/pharmacist/sales">View sales <ArrowRight size={15} /></Link>
+      </section>
     </div>
   )
 }

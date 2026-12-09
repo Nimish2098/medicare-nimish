@@ -27,7 +27,7 @@ const modules = [
     number: 'MOD-04',
     title: 'Pharmacy',
     description: 'Digital prescriptions, live medicine inventory, and orders.',
-    status: 'COMING SOON',
+    status: 'ACTIVE',
     icon: Pill,
   },
 ]

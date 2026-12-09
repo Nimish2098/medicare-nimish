@@ -6,6 +6,7 @@ import { patientApi } from '../services/healthcare'
 import { useAuth } from '../context/useAuth'
 import { DoctorDatePicker } from '../components/DoctorDatePicker'
 import { availableFutureSlots, nextAvailableDate } from '../utils/appointmentScheduling'
+import { PatientPrescriptionsSection } from './PrescriptionsPage'
 import type { Appointment, AppointmentSlot, Doctor, PatientProfile } from '../types'
 
 function formatTime(time: string) {
@@ -111,6 +112,8 @@ export function PatientDashboard() {
           </div>
         )}
       </section>
+
+      <PatientPrescriptionsSection />
 
       <section className="secondary-callout">
         <div className="callout-icon"><Stethoscope size={20} /></div>
