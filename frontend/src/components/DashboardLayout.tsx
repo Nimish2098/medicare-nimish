@@ -1,4 +1,4 @@
-import { Activity, CalendarDays, LayoutDashboard, LogOut, Search, Stethoscope, Users, UserRound } from 'lucide-react'
+import { Activity, CalendarDays, LayoutDashboard, LogOut, Pill, Search, Stethoscope, Users, UserRound } from 'lucide-react'
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { roleHomePath } from '../utils/navigation'
@@ -11,6 +11,7 @@ const navigation: Record<Role, NavItem[]> = {
     { label: 'Overview', path: '/dashboard/patient', icon: LayoutDashboard },
     { label: 'Find a doctor', path: '/dashboard/patient/doctors', icon: Search },
     { label: 'My appointments', path: '/dashboard/patient/appointments', icon: CalendarDays },
+    { label: 'Medicines', path: '/dashboard/patient/medicines', icon: Pill },
     { label: 'Patient profile', path: '/dashboard/patient/profile', icon: UserRound },
   ],
   DOCTOR: [
@@ -21,8 +22,10 @@ const navigation: Record<Role, NavItem[]> = {
   ADMIN: [
     { label: 'Overview', path: '/dashboard/admin', icon: LayoutDashboard },
     { label: 'Doctors', path: '/dashboard/admin/doctors', icon: Stethoscope },
+    { label: 'Pharmacy Sales', path: '/dashboard/admin/pharmacy/sales', icon: Pill },
+    { label: 'Medicines', path: '/dashboard/admin/medicines', icon: Pill },
   ],
-  PHARMACIST: [{ label: 'Overview', path: '/dashboard/pharmacist', icon: LayoutDashboard }],
+  PHARMACIST: [{ label: 'Inventory', path: '/dashboard/pharmacist', icon: Pill }],
   USER: [{ label: 'Account', path: '/dashboard/account', icon: UserRound }],
 }
 

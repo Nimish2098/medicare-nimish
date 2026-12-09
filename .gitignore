@@ -25,6 +25,7 @@ frontend/.next/
 frontend/.vite/
 frontend/.turbo/
 frontend/*.local
+frontend/plan
 *.tsbuildinfo
 
 # IDEs & editors
@@ -45,3 +46,4 @@ frontend/*.local
 .DS_Store
 Thumbs.db
 Desktop.ini
+backend\plan.md
